@@ -17,7 +17,10 @@ from routes_lawyers import router as lawyers_router  # noqa: E402
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(engine)
+    try:
+        Base.metadata.create_all(engine)
+    except Exception as exc:
+        print("create_all skipped:", repr(exc)[:200])
     yield
 
 
