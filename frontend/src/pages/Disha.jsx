@@ -4,7 +4,7 @@ import { apiBase, getToken } from "../api.js";
 import { Compass, TopBar } from "../components/ui.jsx";
 
 const GREETING = "Hi, I am Disha! How can I help you today?";
-const CATEGORY = /\n?\s*Category:\s*([A-Za-z]+)\s*$/;
+const CATEGORY = /\n?\s*\**\s*Category:\s*([A-Za-z]+)\s*\**\s*$/;
 
 function renderBold(text) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
