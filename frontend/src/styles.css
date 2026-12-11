@@ -60,3 +60,4 @@ a.card:not(.row) { display: block; }
 .inputbar { display: flex; gap: 8px; padding: 12px 16px; background: #fff; border-top: 1px solid var(--line); }
 .inputbar .in { margin-top: 0; }
 .disha-fab:focus-visible, .btn:focus-visible, .in:focus-visible, .chip:focus-visible, a:focus-visible { outline: 3px solid #2a6bd6; outline-offset: 2px; }
+.top .avatar { background: var(--gold); color: var(--navy); }
