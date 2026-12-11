@@ -6,6 +6,11 @@ import { Compass, TopBar } from "../components/ui.jsx";
 const GREETING = "Hi, I am Disha! How can I help you today?";
 const CATEGORY = /\n?\s*Category:\s*([A-Za-z]+)\s*$/;
 
+function renderBold(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+  );
+}
 export default function Disha() {
   const [msgs, setMsgs] = useState([{ role: "assistant", content: GREETING, greeting: true }]);
   const [text, setText] = useState("");
@@ -62,7 +67,7 @@ export default function Disha() {
           const shown = match ? m.content.replace(CATEGORY, "") : m.content;
           return (
             <div key={i} className="col">
-              <div className={`bubble ${m.role === "user" ? "mine" : "theirs"}`}>{shown || "…"}</div>
+              <div className={`bubble ${m.role === "user" ? "mine" : "theirs"}`}>{shown ? renderBold(shown) : "…"}</div>
               {match && <Link className="btn small-btn" to={`/lawyers?category=${match[1]}`}>See {match[1]} lawyers</Link>}
             </div>
           );
