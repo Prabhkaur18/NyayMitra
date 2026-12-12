@@ -11,10 +11,14 @@ A legal consultation platform for India. Describe your problem to an AI guide, f
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home.png" width="280" alt="NyayMitra home screen with search, free-chat banner and online lawyers">
-  &nbsp;&nbsp;
-  <img src="docs/disha.png" width="280" alt="Disha, the AI guide, explaining a security deposit problem">
+  <img src="docs/home.png" width="230" alt="Home screen with search, free-chat banner and online lawyers">
+  &nbsp;
+  <img src="docs/disha.png" width="230" alt="Disha, the AI guide, explaining a security deposit problem">
+  &nbsp;
+  <img src="docs/chat.png" width="230" alt="Live chat room between a user and a lawyer">
 </p>
+
+<p align="center"><sub>Home &nbsp;·&nbsp; Disha, the AI guide &nbsp;·&nbsp; Live chat with a lawyer</sub></p>
 
 ## Features
 
