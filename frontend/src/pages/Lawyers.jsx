@@ -43,7 +43,7 @@ export default function Lawyers() {
         {err && <p className="err">{err}</p>}
         {list === null && !err && <p className="mut">Loading…</p>}
         {list && list.length === 0 && <p className="mut">No lawyers found. Try a different search.</p>}
-        {list && list.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}
+        {list && <div className="list">{list.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}</div>}
       </div>
     </div>
   );

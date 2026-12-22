@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { apiBase, getToken } from "../api.js";
-import { Compass, TopBar } from "../components/ui.jsx";
+import { api, apiBase, getToken } from "../api.js";
+import { useAuth } from "../auth.jsx";
+import { Compass, LawyerCard, TopBar } from "../components/ui.jsx";
 
+const EXAMPLES = ["My landlord is not returning my security deposit", "Someone cheated me in an online payment", "My company has not paid my salary for two months"];
 const GREETING = "Hi, I am Disha! How can I help you today?";
 const CATEGORY = /\n?\s*\**\s*Category:\s*([A-Za-z]+)\s*\**\s*$/;
 
@@ -11,6 +13,20 @@ function renderBold(text) {
     part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part
   );
 }
+function Matches({ category }) {
+  const { user } = useAuth();
+  const [list, setList] = useState(null);
+  useEffect(() => { api(`/api/lawyers?category=${encodeURIComponent(category)}&limit=2`).then(setList).catch(() => setList([])); }, [category]);
+  return (
+    <div className="matches col">
+      <p className="mut small"><b>{category}</b> lawyers who can help</p>
+      {list === null && <p className="mut small">Finding lawyers…</p>}
+      {list && list.length > 0 && <div className="list">{list.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}</div>}
+      <Link className="btn small-btn" to={`/lawyers?category=${category}`}>See all {category} lawyers</Link>
+    </div>
+  );
+}
+
 export default function Disha() {
   const [msgs, setMsgs] = useState([{ role: "assistant", content: GREETING, greeting: true }]);
   const [text, setText] = useState("");
@@ -68,10 +84,15 @@ export default function Disha() {
           return (
             <div key={i} className="col">
               <div className={`bubble ${m.role === "user" ? "mine" : "theirs"}`}>{shown ? renderBold(shown) : "…"}</div>
-              {match && <Link className="btn small-btn" to={`/lawyers?category=${match[1]}`}>See {match[1]} lawyers</Link>}
+              {match && !(busy && i === msgs.length - 1) && <Matches category={match[1]} />}
             </div>
           );
         })}
+        {msgs.length === 1 && (
+          <div className="chips">
+            {EXAMPLES.map((x) => <button key={x} type="button" className="chip" onClick={() => setText(x)}>{x}</button>)}
+          </div>
+        )}
         <Link className="mut" to="/lawyers" style={{ fontWeight: 600 }}>Not sure? Browse lawyers instead</Link>
         <div ref={bottom} />
       </div>

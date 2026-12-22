@@ -15,6 +15,22 @@ from serializers import booking_out, message_out
 router = APIRouter(prefix="/api", tags=["bookings"])
 
 
+SAMPLE_REPLY = (
+    "Thanks for reaching out. This is a sample lawyer profile, so this reply is automatic. "
+    "On the real platform, the advocate would reply to you here in this chat."
+)
+
+
+def add_sample_reply(db: Session, b: Booking, sender_id: int) -> None:
+    """Sample lawyers are fictional, so the first user message gets one automatic, clearly labelled reply."""
+    if not b.lawyer.is_sample or sender_id == b.lawyer.user_id:
+        return
+    already = db.query(Message).filter(Message.booking_id == b.id, Message.sender_id == b.lawyer.user_id).first()
+    if not already:
+        db.add(Message(booking_id=b.id, sender_id=b.lawyer.user_id, text=SAMPLE_REPLY))
+        db.commit()
+
+
 class BookingIn(BaseModel):
     lawyer_id: int
     mode: Literal["chat", "call"] = "chat"
@@ -110,6 +126,7 @@ def send_message(booking_id: int, body: MessageIn, user: User = Depends(current_
     db.add(m)
     db.commit()
     db.refresh(m)
+    add_sample_reply(db, b, user.id)
     return message_out(m, b)
 
 
@@ -132,6 +149,7 @@ def _save(booking_id: int, user_id: int, text: str) -> bool:
             return False
         db.add(Message(booking_id=booking_id, sender_id=user_id, text=text[:2000]))
         db.commit()
+        add_sample_reply(db, b, user_id)
         return True
 
 

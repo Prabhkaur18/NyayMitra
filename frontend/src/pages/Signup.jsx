@@ -1,15 +1,18 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import { Brand } from "../components/ui.jsx";
+import { useDemo } from "./Landing.jsx";
 
 const list = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
 export default function Signup() {
   const nav = useNavigate();
   const { login } = useAuth();
-  const [role, setRole] = useState("user");
+  const [params] = useSearchParams();
+  const demo = useDemo();
+  const [role, setRole] = useState(params.get("role") === "lawyer" ? "lawyer" : "user");
   const [f, setF] = useState({ name: "", email: "", phone: "", password: "", bar: "", areas: "", langs: "", city: "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,6 +62,8 @@ export default function Signup() {
         <button className="btn" disabled={busy}>{busy ? "Please wait…" : role === "user" ? "Create account" : "Apply as a lawyer"}</button>
         <p className="mut center">{role === "user" ? "Your first chat with a lawyer is free." : "We verify every lawyer before their profile goes live."}</p>
         <p className="mut center">Already have an account? <Link to="/login">Log in</Link></p>
+        {role === "user" && <button type="button" className="linkbtn" onClick={() => demo.start()} disabled={demo.busy}>{demo.busy ? "Starting the demo…" : "Just looking? Try the demo without signing up"}</button>}
+        {demo.err && <p className="err center">{demo.err}</p>}
       </form>
     </div>
   );

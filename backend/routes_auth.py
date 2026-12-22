@@ -1,4 +1,5 @@
 import os
+import secrets
 from typing import List, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -75,3 +76,19 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
 @router.get("/me")
 def me(user: User = Depends(current_user)):
     return user_out(user)
+
+
+@router.post("/demo", status_code=201)
+def demo(db: Session = Depends(get_db)):
+    """One-click demo: a fresh visitor account with the free chat still available."""
+    tag = secrets.token_hex(4)
+    user = User(
+        name="Demo visitor",
+        email=f"visitor-{tag}@demo.nyaymitra.app",
+        password_hash=hash_password(secrets.token_urlsafe(16)),
+        role="user",
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return {"token": make_token(user), "user": user_out(user)}

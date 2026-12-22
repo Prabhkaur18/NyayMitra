@@ -13,7 +13,7 @@ export default function Home() {
   const [online, setOnline] = useState([]);
 
   useEffect(() => {
-    api("/api/lawyers?online=true&limit=2").then(setOnline).catch(() => {});
+    api("/api/lawyers?online=true&limit=4").then(setOnline).catch(() => {});
   }, []);
 
   function search(e) {
@@ -29,7 +29,7 @@ export default function Home() {
           <Link className="toplink" to={user.role === "lawyer" ? "/dashboard" : "/consultations"}>
             {user.role === "lawyer" ? "Dashboard" : "My chats"}
           </Link>
-          <button className="toplink" onClick={() => { logout(); nav("/login"); }}>Log out</button>
+          <button className="toplink" onClick={() => { logout(); nav("/"); }}>Log out</button>
         </div>
         <form onSubmit={search} style={{ marginTop: 18 }}>
           <input className="in" aria-label="Search lawyers or a legal problem" placeholder="Search a lawyer or a legal problem" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -43,7 +43,7 @@ export default function Home() {
         </div>
         <h2>Online now</h2>
         {online.length === 0 && <p className="mut">No lawyers are online right now.</p>}
-        {online.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}
+        <div className="list">{online.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}</div>
         <h2>Categories</h2>
         <div className="chips">
           {CATEGORIES.map((c) => <Link key={c} className="chip" to={`/lawyers?category=${c}`}>{c}</Link>)}
