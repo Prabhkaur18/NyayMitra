@@ -2,7 +2,7 @@
 
 A legal consultation platform for India. Describe your problem to an AI guide, find the right lawyer by category, city or language, and chat with them live. **Your first chat is free.**
 
-**Live demo:** https://nyay-mitra-three.vercel.app
+**Live demo:** https://nyay-mitra-three.vercel.app — click **Try the demo**, no sign-up needed.
 
 > **Demo project.** The lawyers you see are fictional sample profiles, payments are simulated and calls are simulated. NyayMitra is not a real law firm or lawyer directory. The AI guide gives general information only, not legal advice. Please do not enter real personal or case details.
 >
@@ -23,7 +23,8 @@ A legal consultation platform for India. Describe your problem to an AI guide, f
 ## Features
 
 - **Two sides, one app.** Separate sign-up for users and lawyers. Lawyers give a Bar Council enrollment number and manage their own fee, languages, practice areas and online status.
-- **Disha, the AI guide.** Describe your problem in plain words (English or Hindi). Disha explains which area of law it likely falls under, suggests a next step, and links you to lawyers in that category. Replies stream in word by word. Using Disha is optional, and you can always browse or search lawyers directly.
+- **One-click demo.** The landing page explains the product and a **Try the demo** button opens a fresh visitor account, so anyone can try every feature without signing up.
+- **Disha, the AI guide.** Describe your problem in plain words (English or Hindi). Disha explains which area of law it likely falls under, suggests a next step, and shows matching lawyers right inside the conversation. Replies stream in word by word. Using Disha is optional, and you can always browse or search lawyers directly.
 - **Search and filters.** Find lawyers by name, category, city or language, and filter by who is online.
 - **First chat free.** One free chat per account. After that, each lawyer's own fee applies (payment is simulated in this demo).
 - **Live chat room.** Messages reach the other person within moments over WebSockets. Either the user or the lawyer can end the chat, and the other side sees it straight away.
@@ -72,10 +73,14 @@ NyayMitra/
 │   ├── routes_bookings.py  # bookings, free-chat rule, messages, WebSocket
 │   └── seed.py             # sample lawyers
 └── frontend/
-    └── src/pages/          # Splash, Signup, Login, Home, Disha, Lawyers, ...
+    └── src/pages/          # Landing, Signup, Login, Home, Disha, Lawyers, ...
 ```
 
 ## Try it in two minutes
+
+**Quickest:** open the live demo, click **Try the demo**, ask Disha about a problem, then start the free chat with one of the lawyers it suggests. Sample lawyers send one automatic, clearly labelled reply so the chat is never silent.
+
+**To see both sides of a live chat:**
 
 1. Open the live demo in one window and sign up as **I need a lawyer**.
 2. Open a second (private) window and sign up as **I am a lawyer**. Any Bar Council number works in the demo. Go to the dashboard, tick **I am online**, set a fee, and save.
