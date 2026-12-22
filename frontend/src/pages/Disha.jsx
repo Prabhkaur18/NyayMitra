@@ -6,7 +6,9 @@ import { Compass, LawyerCard, TopBar } from "../components/ui.jsx";
 
 const EXAMPLES = ["My landlord is not returning my security deposit", "Someone cheated me in an online payment", "My company has not paid my salary for two months"];
 const GREETING = "Hi, I am Disha! How can I help you today?";
-const CATEGORY = /\n?\s*\**\s*Category:\s*([A-Za-z]+)\s*\**\s*$/;
+const CATEGORY = /\n?\s*\**\s*Category:\s*([A-Za-z/ ,&]+?)\s*\**\s*\.?\s*$/i;
+const KNOWN = ["Family", "Property", "Criminal", "Consumer", "Cyber", "Employment"];
+const pickCategory = (raw) => KNOWN.find((k) => raw.toLowerCase().includes(k.toLowerCase()));
 
 function renderBold(text) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -84,7 +86,7 @@ export default function Disha() {
           return (
             <div key={i} className="col">
               <div className={`bubble ${m.role === "user" ? "mine" : "theirs"}`}>{shown ? renderBold(shown) : "…"}</div>
-              {match && !(busy && i === msgs.length - 1) && <Matches category={match[1]} />}
+              {match && pickCategory(match[1]) && !(busy && i === msgs.length - 1) && <Matches category={pickCategory(match[1])} />}
             </div>
           );
         })}

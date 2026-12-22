@@ -10,10 +10,12 @@ export default function Home() {
   const nav = useNavigate();
   const { user, logout } = useAuth();
   const [q, setQ] = useState("");
-  const [online, setOnline] = useState([]);
+  const [online, setOnline] = useState(null);
 
   useEffect(() => {
-    api("/api/lawyers?online=true&limit=4").then(setOnline).catch(() => {});
+    const load = () => api("/api/lawyers?online=true&limit=4");
+    // The free-tier backend can be asleep on the first request, so try once more.
+    load().catch(() => new Promise((r) => setTimeout(r, 2500)).then(load)).then(setOnline).catch(() => setOnline([]));
   }, []);
 
   function search(e) {
@@ -42,8 +44,9 @@ export default function Home() {
           <Link className="btn navy" to="/lawyers">Talk to a lawyer</Link>
         </div>
         <h2>Online now</h2>
-        {online.length === 0 && <p className="mut">No lawyers are online right now.</p>}
-        <div className="list">{online.map((l) => <LawyerCard key={l.id} l={l} user={user} />)}</div>
+        {online === null && <p className="mut">Loading lawyers…</p>}
+        {online && online.length === 0 && <p className="mut">No lawyers are online right now.</p>}
+        <div className="list">{(online || []).map((l) => <LawyerCard key={l.id} l={l} user={user} />)}</div>
         <h2>Categories</h2>
         <div className="chips">
           {CATEGORIES.map((c) => <Link key={c} className="chip" to={`/lawyers?category=${c}`}>{c}</Link>)}

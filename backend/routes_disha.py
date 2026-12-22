@@ -26,7 +26,7 @@ SYSTEM_PROMPT = (
     "If the user describes immediate danger or violence, tell them to call 112 right away. "
     "If you are not sure what the user means, say so and ask one short question instead of guessing. "
     "Keep answers short. Reply in the language the user writes in (English or Hindi). "
-    "When you are reasonably sure of the category, end with a final line in this exact form: Category: <name>"
+    "When you are reasonably sure of the category, end with a final plain line in this exact form: Category: <name>, where <name> is exactly one of Family, Property, Criminal, Consumer, Cyber, Employment. Pick the single best fit. No bold, no slashes, no second category."
 )
 
 
